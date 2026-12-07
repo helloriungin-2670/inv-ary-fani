@@ -39,7 +39,7 @@ const deviceId=getOrCreateDeviceId();
 let isOpen=false,toastTimer,lightboxIndex=0,lastPhotoTrigger,visibleWishes=5;
 let verifiedGuest=null,remoteWishes=null,accessDenied=false;
 
-const bgAudio=new Audio('./assets/wedding-music.mp3?v=20261207');
+const bgAudio=new Audio('./assets/wedding-music.mp3?v=20261207d');
 bgAudio.loop=true;bgAudio.volume=0.5;bgAudio.preload='metadata';
 let musicStarted=false,musicUserPaused=false,musicAutoPaused=false;
 function syncMusicButton(){if(!musicToggle||accessDenied)return;const playing=!bgAudio.paused&&!bgAudio.muted;musicToggle.hidden=!musicStarted;musicToggle.setAttribute('aria-pressed',String(playing));musicToggle.setAttribute('aria-label',playing?'Matikan musik':'Aktifkan musik');musicToggle.textContent=playing?'♪':'✕'}
