@@ -212,6 +212,23 @@
 .gift-section .flourish{margin:44px auto 0}
 @media(min-width:700px){.bank-cards{grid-template-columns:1fr 1fr;max-width:760px;gap:26px}}
 
+/* Word-by-word Pop animation for longer prose blocks (Quotes, Intro, Gift, Footer) */
+.anim-unit{display:inline-block;padding:.08em .1em;margin:-.08em -.1em}
+.sr-root.sr-active [data-anim='pop'].sr-item{opacity:1;translate:none;scale:1;will-change:auto}
+.sr-root.sr-active [data-anim='pop'] .anim-unit{opacity:0;transform:scale3d(.35,.35,1);will-change:opacity,transform}
+.sr-root.sr-active [data-anim='pop'][data-sr='in'] .anim-unit{animation:textPop var(--unit-dur,740ms) cubic-bezier(.22,1,.36,1) calc(var(--sr-delay,0ms) + var(--unit-delay,0ms)) both}
+.sr-root.sr-active [data-anim='pop'][data-sr='done'] .anim-unit{animation:none;opacity:1;transform:none;will-change:auto}
+.sr-root.sr-active [data-anim='pop']:focus-within .anim-unit{animation:none;opacity:1;transform:none}
+@keyframes textPop{
+ 0%{opacity:0;transform:scale3d(.35,.35,1)}
+ 52%{opacity:1;transform:scale3d(1.08,1.08,1)}
+ 78%{opacity:1;transform:scale3d(.98,.98,1)}
+ 100%{opacity:1;transform:scale3d(1,1,1)}
+}
+@media(prefers-reduced-motion:reduce){
+ .sr-root [data-anim='pop'] .anim-unit{animation:none!important;opacity:1!important;transform:none!important;will-change:auto!important}
+}
+
 /* RSVP fieldset spacing & empty wishes */
 #rsvp-form fieldset{margin-top:24px}
 #rsvp-form fieldset>legend{margin:0 0 10px;padding:0;width:100%}

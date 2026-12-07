@@ -33,16 +33,68 @@
   let items = [];
   const timers = new Set();
 
+  function splitPopUnits(el) {
+    if (el.dataset.popReady) return Number(el.dataset.animTotalMs || 1850);
+    el.dataset.popReady = '1';
+    const units = [];
+    const walk = node => {
+      for (const child of [...node.childNodes]) {
+        if (child.nodeType === 3) {
+          const text = child.nodeValue || '';
+          if (!text) continue;
+          const frag = document.createDocumentFragment();
+          for (const token of text.split(/(\s+)/)) {
+            if (!token) continue;
+            if (/^\s+$/.test(token)) {
+              frag.appendChild(document.createTextNode(token));
+            } else {
+              const span = document.createElement('span');
+              span.className = 'anim-unit';
+              span.textContent = token;
+              frag.appendChild(span);
+              units.push(span);
+            }
+          }
+          node.replaceChild(frag, child);
+        } else if (child.nodeType === 1 && child.tagName !== 'BR') {
+          walk(child);
+        }
+      }
+    };
+    walk(el);
+    if (!units.length) return 0;
+
+    const totalBudgetMs = Number(el.dataset.animDur || 1850);
+    const n = units.length;
+    const baseStagger = 110;
+    const baseDur = 760;
+    const rawDelays = units.map((_, i) => i * (baseStagger * (1 - 0.1 * Math.min(1, i / 200))));
+    const rawTotal = (rawDelays[n - 1] || 0) + baseDur;
+    const fitScale = rawTotal > totalBudgetMs ? totalBudgetMs / rawTotal : 1;
+    const unitDur = Math.max(420, Math.round(baseDur * fitScale));
+
+    units.forEach((span, i) => {
+      const d = Math.round(rawDelays[i] * fitScale);
+      span.style.setProperty('--unit-delay', `${d}ms`);
+      span.style.setProperty('--unit-dur', `${unitDur}ms`);
+    });
+
+    const finishMs = Math.round((rawDelays[n - 1] || 0) * fitScale) + unitDur;
+    el.dataset.animTotalMs = String(finishMs);
+    return finishMs;
+  }
+
   function clearTimers() {
     timers.forEach(id => clearTimeout(id));
     timers.clear();
   }
 
   function scheduleDone(el, delayMs) {
+    const animMs = Number(el.dataset.animTotalMs || 860);
     const id = setTimeout(() => {
       timers.delete(id);
       if (el.dataset.sr === 'in') el.dataset.sr = 'done';
-    }, delayMs + 860);
+    }, delayMs + animMs + 140);
     timers.add(id);
   }
 
@@ -107,6 +159,10 @@
       const rect = el.getBoundingClientRect();
       if (rect.width === 0 && rect.height === 0) continue;
       if (el.tagName.toLowerCase() === 'svg' && rect.width < 18 && rect.height < 18) continue;
+
+      if (el.dataset.anim === 'pop') {
+        splitPopUnits(el);
+      }
 
       const hasTranslate = Boolean(cs.translate && cs.translate !== 'none');
       const hasScale = Boolean(cs.scale && cs.scale !== 'none');
