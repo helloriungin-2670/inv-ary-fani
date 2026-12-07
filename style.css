@@ -233,3 +233,14 @@
 #rsvp-form fieldset{margin-top:24px}
 #rsvp-form fieldset>legend{margin:0 0 10px;padding:0;width:100%}
 .wishes-empty{text-align:center;font-size:11px;line-height:1.85;opacity:.65;padding:18px 0;border-top:1px solid var(--line)}
+
+/* Private Mode fallback view (403 DEVICE_LOCKED / 404 Not Found) */
+.access-fallback{position:fixed;inset:0;z-index:150;min-height:100svh;display:grid;place-items:center;padding:28px 20px;overflow:auto}
+.fallback-card{width:100%;max-width:440px;padding:42px 26px 34px;text-align:center;color:var(--ink);border:1px solid var(--line);outline:1px solid #b8a58b55;outline-offset:6px;box-shadow:0 18px 50px #21050b4d}
+.fallback-seal{width:70px;height:auto;margin:0 auto 18px}
+.fallback-card .eyebrow{margin-bottom:8px}
+.fallback-couple{font:400 clamp(38px,8.5vw,48px)/1.15 var(--script);color:var(--wine);margin:0 0 4px}
+.fallback-title{font:500 clamp(22px,5vw,27px)/1.25 var(--serif);color:var(--ink);margin:0 0 12px}
+.fallback-message{font-size:12.5px;line-height:1.85;max-width:340px;margin:0 auto;opacity:.88}
+.fallback-credit{font-size:9px;letter-spacing:.08em;opacity:.6;margin:30px 0 0}
+.fallback-credit a{text-underline-offset:3px}
