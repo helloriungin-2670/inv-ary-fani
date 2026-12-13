@@ -12,12 +12,12 @@ export const wedding={
  bank:'Bank BCA',account:'4586237837',accountHolder:'Ary Gunaryono',
  accounts:[
   {bank:'Bank BCA',account:'4586237837',holder:'Ary Gunaryono'},
-  {bank:'Bank BCA',account:'7610246677',holder:'Fani Oktavini'}
+  {bank:'Bank BCA',account:'7610246677',holder:'Fani Oktaviani'}
  ]
 };
 export const photos=[
- {src:'assets/photo.webp',alt:'Ilustrasi pasangan mempelai di taman'},
- {src:'assets/photo-walk.webp',alt:'Ilustrasi pasangan melangkah bersama'},
- {src:'assets/photo-detail.webp',alt:'Ilustrasi buket calla lily dan genggaman tangan mempelai'}
+ {src:'assets/gallery-1.webp?v=20261213b',alt:'Potret Ary dan Fani duduk bergandengan tangan'},
+ {src:'assets/gallery-2.webp?v=20261213b',alt:'Potret Ary dan Fani duduk di kursi ukir'},
+ {src:'assets/gallery-3.webp?v=20261213b',alt:'Potret Ary dan Fani berbusana adat Jawa'}
 ];
 export const sampleWishes=[];

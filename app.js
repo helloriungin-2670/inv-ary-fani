@@ -1,4 +1,4 @@
-import {wedding,photos,sampleWishes} from './data.js?v=20261207c';
+import {wedding,photos,sampleWishes} from './data.js?v=20261213b';
 import './scroll-motion.js?v=20261207b';
 const $=selector=>document.querySelector(selector);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -36,8 +36,18 @@ const isPreviewMode=params.get('preview')==='1';
 const guestUid=getGuestUid();
 const deviceId=getOrCreateDeviceId();
 
-let isOpen=false,toastTimer,lightboxIndex=0,lastPhotoTrigger,visibleWishes=5;
+ let isOpen=false,toastTimer,lightboxIndex=0,lastPhotoTrigger,visibleWishes=5;
 let verifiedGuest=null,remoteWishes=null,accessDenied=false;
+const preloadedPhotos=new Map();
+function preloadPhoto(src){
+ if(!src)return Promise.resolve();
+ if(preloadedPhotos.has(src))return preloadedPhotos.get(src);
+ const img=new Image();
+ img.src=src;
+ const promise=(typeof img.decode==='function'?img.decode():Promise.resolve()).catch(()=>{});
+ preloadedPhotos.set(src,promise);
+ return promise;
+}
 
 const bgAudio=new Audio('./assets/wedding-music.mp3?v=20261207d');
 bgAudio.loop=true;bgAudio.volume=0.5;bgAudio.preload='metadata';
@@ -93,6 +103,7 @@ async function revealInvitation(immediate=false){
  document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
  setTimeout(()=>{cover.hidden=true},immediate||reduced?20:800);
  requestAnimationFrame(()=>{scene.classList.add('is-revealed')});
+ setTimeout(()=>{photos.forEach(p=>preloadPhoto(p.src))},400);
 }
 let openStartTime=0;
 async function openInvitation(){
@@ -174,7 +185,20 @@ document.querySelectorAll('.copy-account,#copy-account').forEach(btn=>{
  });
 });
 
-function showPhoto(index){lightboxIndex=(index+photos.length)%photos.length;$('#lightbox-photo').src=photos[lightboxIndex].src;$('#lightbox-photo').alt=photos[lightboxIndex].alt;$('#photo-count').textContent=`${lightboxIndex+1} / ${photos.length}`}
+let photoSwapToken=0;
+async function showPhoto(index){
+ lightboxIndex=(index+photos.length)%photos.length;
+ const item=photos[lightboxIndex];
+ const lb=$('#lightbox-photo');
+ const token=++photoSwapToken;
+ $('#photo-count').textContent=`${lightboxIndex+1} / ${photos.length}`;
+ if(!reduced&&lb.getAttribute('src'))lb.classList.add('is-swapping');
+ await preloadPhoto(item.src);
+ if(token!==photoSwapToken)return;
+ lb.src=item.src;
+ lb.alt=item.alt;
+ requestAnimationFrame(()=>{if(token===photoSwapToken)lb.classList.remove('is-swapping')});
+}
 document.querySelectorAll('[data-photo]').forEach(button=>button.addEventListener('click',()=>{lastPhotoTrigger=button;showPhoto(Number(button.dataset.photo));$('#photo-dialog').showModal()}));
 function closePhoto(){$('#photo-dialog').close();lastPhotoTrigger?.focus({preventScroll:true})}
 $('#close-photo').addEventListener('click',closePhoto);$('#prev-photo').addEventListener('click',()=>showPhoto(lightboxIndex-1));$('#next-photo').addEventListener('click',()=>showPhoto(lightboxIndex+1));

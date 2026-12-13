@@ -244,3 +244,23 @@
 .fallback-message{font-size:12.5px;line-height:1.85;max-width:340px;margin:0 auto;opacity:.88}
 .fallback-credit{font-size:9px;letter-spacing:.08em;opacity:.6;margin:30px 0 0}
 .fallback-credit a{text-underline-offset:3px}
+
+/* Full-resolution client photo framing */
+.keepsake-frame .keepsake-photo{object-position:50% 24%}
+.quote-section>img{object-position:50% 42%}
+.gallery-photo[data-photo="0"] img{object-position:50% 62%}
+.gallery-photo[data-photo="1"] img{object-position:50% 35%}
+.gallery-photo[data-photo="2"] img{object-position:50% 50%}
+
+/* Smooth gallery & lightbox transitions */
+.gallery-photo{background:#6f392d}
+#photo-dialog[open]{animation:dialogIn .26s cubic-bezier(.16,1,.3,1)}
+#photo-dialog[open]::backdrop{animation:backdropIn .26s ease}
+#lightbox-photo{transition:opacity .2s ease;will-change:opacity}
+#lightbox-photo.is-swapping{opacity:.18}
+@keyframes dialogIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes backdropIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ #photo-dialog[open],#photo-dialog[open]::backdrop{animation:none!important}
+ #lightbox-photo{transition:none!important}
+}
